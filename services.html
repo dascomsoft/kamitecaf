@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — KAMITE CAF</title>
+  <meta name="description" content="12 services KAMITE CAF : ISEE, Modello 730, NASPI, Cittadinanza, Permesso di Soggiorno, Modello Unico P.Iva et plus.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+  <style>
+    /* Hero services avec image de fond + overlay bordeaux */
+    .hero-services {
+      background-image:
+        linear-gradient(135deg, rgba(128, 0, 32, 0.90) 0%, rgba(165, 42, 69, 0.80) 100%),
+        url('/assets/images/hero.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-services::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Hover premium sur les cartes services */
+    .service-card {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(128, 0, 32, 0.18);
+    }
+    .service-card img {
+      transition: transform .5s ease;
+    }
+    .service-card:hover img {
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-topbar"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO avec background hero.jpeg -->
+    <section class="hero-services text-white py-24 lg:py-32">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+        <span class="inline-block bg-white/15 text-white font-semibold text-sm px-4 py-1.5 rounded-full mb-5 backdrop-blur-sm">12 services · 4 domaines</span>
+        <h1 class="font-editorial text-3xl lg:text-5xl font-bold mb-4 drop-shadow-lg" data-i18n="services.title"></h1>
+        <p class="text-white/90 text-lg lg:text-xl drop-shadow" data-i18n="services.subtitle"></p>
+      </div>
+    </section>
+
+    <!-- GRILLE SERVICES -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase mb-3">Nos prestations</h2>
+          <p class="text-[#78716C] max-w-2xl mx-auto">Des services clairs, organisés par domaine, pour vous accompagner à chaque étape.</p>
+        </div>
+
+        <div id="services-container" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="isee-ordinario" data-aos="fade-up">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/isee-ordinario.png" alt="ISEE Ordinaire" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.iseeOrd"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.iseeOrdDesc"></p>
+              <a href="/contact.html?service=isee-ordinario" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="isee-universitario" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/isee-universitario.png" alt="ISEE Universitaire" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.iseeUni"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.iseeUniDesc"></p>
+              <a href="/contact.html?service=isee-universitario" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="730" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/modelo-730.png" alt="Modello 730" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.730"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.730Desc"></p>
+              <a href="/contact.html?service=730" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="naspi" data-aos="fade-up" data-aos-delay="240">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/naspi.png" alt="NASPI" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.naspi"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.naspiDesc"></p>
+              <a href="/contact.html?service=naspi" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="consulenza" data-aos="fade-up">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/servizio-consulenza.png" alt="Service Conseil" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.consulenza"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.consulenzaDesc"></p>
+              <a href="/contact.html?service=consulenza" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="cittadinanza" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/cittadinanza-italiana.png" alt="Cittadinanza Italiana" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.cittadinanza"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.cittadinanzaDesc"></p>
+              <a href="/contact.html?service=cittadinanza" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="partita-iva" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/gestion.png" alt="Gestione Partita Iva" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.partitaIva"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.partitaIvaDesc"></p>
+              <a href="/contact.html?service=partita-iva" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="unico-piva" data-aos="fade-up" data-aos-delay="240">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/modeo-unico.png" alt="Modello Unico P.Iva" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.unicoPiva"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.unicoPivaDesc"></p>
+              <a href="/contact.html?service=unico-piva" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="maternita" data-aos="fade-up">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/assegno-maternita.png" alt="Assegno di Maternità" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.maternita"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.maternitaDesc"></p>
+              <a href="/contact.html?service=maternita" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="assegno-unico" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/assegno-unico.png" alt="Assegno Unico" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.assegnoUnico"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.assegnoUnicoDesc"></p>
+              <a href="/contact.html?service=assegno-unico" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="carta-acquisti" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/carta-aquisiti.png" alt="Carta Acquisti" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.cartaAcquisti"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.cartaAcquistiDesc"></p>
+              <a href="/contact.html?service=carta-acquisti" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+          <article class="card service-card overflow-hidden flex flex-col" data-html-id="permesso" data-aos="fade-up" data-aos-delay="240">
+            <div class="w-full h-44 bg-[#800020]/5 overflow-hidden">
+              <img src="/assets/images/permesso.png" alt="Permesso di Soggiorno" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="srv.permesso"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="srv.permessoDesc"></p>
+              <a href="/contact.html?service=permesso" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMENT ÇA MARCHE -->
+    <section class="py-16 lg:py-24 bg-[#F8F6F3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="services.howTitle"></h2>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="card p-8 text-center relative" data-aos="fade-up">
+            <div class="w-14 h-14 mx-auto rounded-full bg-[#800020] text-white font-bold text-xl flex items-center justify-center mb-5 shadow-lg">1</div>
+            <h3 class="font-bold text-lg mb-3 text-[#171717]" data-i18n="services.how1t"></h3>
+            <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="services.how1d"></p>
+          </div>
+          <div class="card p-8 text-center relative" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-14 h-14 mx-auto rounded-full bg-[#800020] text-white font-bold text-xl flex items-center justify-center mb-5 shadow-lg">2</div>
+            <h3 class="font-bold text-lg mb-3 text-[#171717]" data-i18n="services.how2t"></h3>
+            <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="services.how2d"></p>
+          </div>
+          <div class="card p-8 text-center relative" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-14 h-14 mx-auto rounded-full bg-[#800020] text-white font-bold text-xl flex items-center justify-center mb-5 shadow-lg">3</div>
+            <h3 class="font-bold text-lg mb-3 text-[#171717]" data-i18n="services.how3t"></h3>
+            <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="services.how3d"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE SUR MESURE -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <div class="section-divider"></div>
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase mb-4" data-i18n="services.customTitle"></h2>
+        <p class="text-[#78716C] mb-8 text-lg leading-relaxed" data-i18n="services.customText"></p>
+        <a href="/contact.html" class="btn-primary" data-i18n="services.contact"></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 lg:py-24 bg-[#F8F6F3]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="services.faqTitle"></h2>
+        </div>
+        <div class="space-y-3">
+          <details class="card p-5" data-aos="fade-up">
+            <summary class="font-bold cursor-pointer text-[#171717]" data-i18n="services.faq1q"></summary>
+            <p class="mt-3 text-sm text-[#78716C] leading-relaxed" data-i18n="services.faq1a"></p>
+          </details>
+          <details class="card p-5" data-aos="fade-up" data-aos-delay="60">
+            <summary class="font-bold cursor-pointer text-[#171717]" data-i18n="services.faq2q"></summary>
+            <p class="mt-3 text-sm text-[#78716C] leading-relaxed" data-i18n="services.faq2a"></p>
+          </details>
+          <details class="card p-5" data-aos="fade-up" data-aos-delay="120">
+            <summary class="font-bold cursor-pointer text-[#171717]" data-i18n="services.faq3q"></summary>
+            <p class="mt-3 text-sm text-[#78716C] leading-relaxed" data-i18n="services.faq3a"></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-16 lg:py-24 bg-[#800020] text-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-4" data-i18n="cta.title"></h2>
+        <p class="text-white/80 mb-8 text-lg" data-i18n="cta.text"></p>
+        <a href="/contact.html" class="inline-flex items-center gap-2 bg-white text-[#800020] font-bold px-8 py-4 rounded-lg hover:bg-[#F8F6F3] transition shadow-lg" data-i18n="cta.button"></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initSite } from "/assets/js/main.js";
+    import { loadServicesOverrides } from "/assets/js/services.js";
+    await initSite();
+    await loadServicesOverrides();
+    window.lucide?.createIcons();
+  </script>
+</body>
+</html>

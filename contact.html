@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — KAMITE CAF</title>
+  <meta name="description" content="Contactez KAMITE CAF pour vos démarches en Italie.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+</head>
+<body>
+  <div id="site-topbar"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="py-12 lg:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-center text-[#800020] uppercase mb-10" data-i18n="contact.title"></h1>
+
+        <div class="flex items-center gap-3 mb-10 justify-center lg:justify-start">
+          <span class="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center"><i data-lucide="message-circle"></i></span>
+          <span class="font-bold text-xl text-[#25D366]" data-i18n="contact.whatsappLabel"></span>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-[#800020] mb-4" data-i18n="contact.whereTitle"></h2>
+            <div class="card overflow-hidden">
+              <iframe title="Carte KAMITE CAF" src="https://www.google.com/maps?q=Corso+Siracusa+168f+10137+Torino&output=embed" class="w-full h-72 border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="text-sm text-[#78716C] mt-3" data-i18n="footer.address"></p>
+          </div>
+
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-[#800020] mb-4" data-i18n="contact.formTitle"></h2>
+            <div class="card p-6">
+              <form id="appointment-form" novalidate class="space-y-4">
+                <div><label class="form-label" for="name" data-i18n="contact.form.name"></label><input class="form-input" id="name" name="name" required></div>
+                <div><label class="form-label" for="surname" data-i18n="contact.form.surname"></label><input class="form-input" id="surname" name="surname" required></div>
+                <div>
+                  <label class="form-label" for="phone" data-i18n="contact.form.phone"></label>
+                  <input class="form-input" id="phone" name="phone" type="tel" required>
+                  <p class="text-xs text-[#78716C] mt-1" data-i18n="contact.form.phoneHint"></p>
+                </div>
+                <div>
+                  <label class="form-label" data-i18n="contact.form.request"></label>
+                  <p class="text-xs text-[#78716C] mb-2" data-i18n="contact.form.requestHint"></p>
+                  <div id="service-options" class="space-y-2"></div>
+                  <input type="text" class="form-input mt-2 hidden" id="other-service" placeholder="Autre :">
+                </div>
+                <button type="submit" class="btn-primary w-full justify-center" data-i18n="contact.form.submit"></button>
+                <button type="reset" class="btn-outline w-full justify-center" data-i18n="contact.form.clear"></button>
+                <p id="form-status" class="text-sm hidden"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20 bg-[#F8F6F3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-center text-[#800020] uppercase mb-10" data-i18n="contact.beforeTitle"></h2>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="card p-6" data-aos="fade-up"><div class="w-10 h-10 rounded-full bg-[#800020] text-white font-bold flex items-center justify-center mb-4">1</div><h3 class="font-bold mb-2" data-i18n="contact.before1t"></h3><p class="text-sm text-[#78716C]" data-i18n="contact.before1d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="80"><div class="w-10 h-10 rounded-full bg-[#800020] text-white font-bold flex items-center justify-center mb-4">2</div><h3 class="font-bold mb-2" data-i18n="contact.before2t"></h3><p class="text-sm text-[#78716C]" data-i18n="contact.before2d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="160"><div class="w-10 h-10 rounded-full bg-[#800020] text-white font-bold flex items-center justify-center mb-4">3</div><h3 class="font-bold mb-2" data-i18n="contact.before3t"></h3><p class="text-sm text-[#78716C]" data-i18n="contact.before3d"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-center text-[#800020] uppercase mb-10" data-i18n="contact.whereTitle"></h2>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="card p-6 text-center"><div class="text-3xl mb-2">📍</div><p class="font-bold text-sm" data-i18n="footer.address"></p></div>
+          <div class="card p-6 text-center"><div class="text-3xl mb-2">📞</div><p class="font-bold text-sm">+39 342 023 4568</p><p class="text-xs text-[#78716C]">011 1864 5222</p></div>
+          <div class="card p-6 text-center"><div class="text-3xl mb-2">✉️</div><p class="font-bold text-sm" data-i18n="footer.email"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20 bg-[#F8F6F3]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-center text-[#800020] uppercase mb-10" data-i18n="contact.faqTitle"></h2>
+        <div class="space-y-3">
+          <details class="card p-4" data-aos="fade-up"><summary class="font-bold cursor-pointer" data-i18n="contact.faq1q"></summary><p class="mt-3 text-sm text-[#78716C]" data-i18n="contact.faq1a"></p></details>
+          <details class="card p-4" data-aos="fade-up" data-aos-delay="60"><summary class="font-bold cursor-pointer" data-i18n="contact.faq2q"></summary><p class="mt-3 text-sm text-[#78716C]" data-i18n="contact.faq2a"></p></details>
+          <details class="card p-4" data-aos="fade-up" data-aos-delay="120"><summary class="font-bold cursor-pointer" data-i18n="contact.faq3q"></summary><p class="mt-3 text-sm text-[#78716C]" data-i18n="contact.faq3a"></p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initSite } from "/assets/js/main.js";
+    import { initAppointmentForm } from "/assets/js/appointments.js";
+    import { t } from "/assets/js/language.js";
+
+    await initSite();
+    const options = t("contact.form.options");
+    const container = document.getElementById("service-options");
+    if (Array.isArray(options)) {
+      container.innerHTML = options.map((opt, i) => `
+        <label class="flex items-center gap-2 text-sm">
+          <input type="radio" name="service" value="${opt}" ${i === 0 ? "required" : ""}>
+          <span>${opt}</span>
+        </label>
+      `).join("");
+      container.querySelectorAll('input[type="radio"]').forEach(r => {
+        if (r.value === "Other" || r.value === "Autre") {
+          r.addEventListener("change", () => {
+            document.getElementById("other-service").classList.toggle("hidden", !r.checked);
+          });
+        }
+      });
+    }
+    await initAppointmentForm();
+    window.lucide?.createIcons();
+  </script>
+</body>
+</html>

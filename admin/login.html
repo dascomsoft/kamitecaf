@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — KAMITE CAF Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+</head>
+<body class="bg-[#F8F6F3] min-h-screen flex items-center justify-center p-4">
+  <div class="card p-8 w-full max-w-md">
+    <div class="text-center mb-6">
+      <div class="font-editorial text-2xl font-bold text-[#800020]">KAMITE <span class="text-[#171717]">CAF</span></div>
+      <p class="text-sm text-[#78716C] mt-1" data-i18n="admin.login.title"></p>
+    </div>
+    <form id="login-form" class="space-y-4" novalidate>
+      <div><label class="form-label" for="email" data-i18n="admin.login.email"></label><input class="form-input" id="email" type="email" required autocomplete="username"></div>
+      <div><label class="form-label" for="password" data-i18n="admin.login.password"></label><input class="form-input" id="password" type="password" required autocomplete="current-password"></div>
+      <button type="submit" id="submit-btn" class="btn-primary w-full justify-center" data-i18n="admin.login.submit"></button>
+      <p class="text-center text-sm mt-2"><a href="#" id="forgot-link" class="text-[#800020] hover:underline" data-i18n="admin.login.forgot"></a></p>
+      <p id="login-error" class="text-sm text-red-700 bg-red-50 p-3 rounded-lg hidden"></p>
+    </form>
+    <p class="text-center text-xs text-[#78716C] mt-4"><a href="/index.html" class="hover:text-[#800020]">← Retour au site</a></p>
+  </div>
+  <script type="module">
+    import { auth } from "/assets/js/firebase.js";
+    import { signInWithEmailAndPassword, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { initLanguage, t } from "/assets/js/language.js";
+    await initLanguage();
+    onAuthStateChanged(auth, user => { if (user) location.replace("/admin/dashboard.html"); });
+    const form = document.getElementById("login-form");
+    const errEl = document.getElementById("login-error");
+    const btn = document.getElementById("submit-btn");
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = t("admin.login.loading");
+      try {
+        await signInWithEmailAndPassword(auth, form.email.value.trim(), form.password.value);
+        location.replace("/admin/dashboard.html");
+      } catch (err) {
+        errEl.textContent = t("admin.login.error");
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t("admin.login.submit");
+      }
+    });
+    document.getElementById("forgot-link").addEventListener("click", async e => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      if (!email) { alert("Saisissez d'abord votre e-mail."); return; }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        alert("Un e-mail de réinitialisation vous a été envoyé.");
+      } catch (err) { alert("Erreur : " + err.message); }
+    });
+  </script>
+</body>
+</html>

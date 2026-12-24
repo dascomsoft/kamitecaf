@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == "REMPLACER_PAR_UID_ADMIN";
+    }
+
+    // Surcharges de contenus (lecture publique, écriture admin)
+    match /{collection}/{id} {
+      allow read: if collection in ['services','events','calendar','testimonials','articles','videos'];
+      allow write: if isAdmin() && collection in ['services','events','calendar','testimonials','articles','videos'];
+    }
+
+    // Demandes de rendez-vous
+    match /appointments/{id} {
+      allow read: if isAdmin();
+      allow create: if
+        request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 200 &&
+        request.resource.data.surname is string && request.resource.data.surname.size() > 0 && request.resource.data.surname.size() < 200 &&
+        request.resource.data.phone is string && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() < 50 &&
+        request.resource.data.service is string && request.resource.data.service.size() > 0 &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

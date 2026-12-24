@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAMITE CAF — Accompagnement fiscal, administratif et social en Italie</title>
+  <meta name="description" content="KAMITE CAF vous accompagne dans vos démarches fiscales, sociales et administratives en Italie. Accompagnement humain, en français et en italien.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    /* Hero avec image de fond + overlay bordeaux */
+    .hero-premium {
+      background-image:
+        linear-gradient(135deg, rgba(128, 0, 32, 0.92) 0%, rgba(165, 42, 69, 0.85) 100%),
+        url('/assets/images/heropicture.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-premium::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+</head>
+<body>
+  <div id="site-topbar"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO : background image heropicture.jpeg -->
+    <section class="hero-premium text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 relative">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div data-aos="fade-up">
+            <span class="inline-block bg-white/15 text-white font-semibold text-sm px-4 py-1.5 rounded-full mb-5 backdrop-blur-sm" data-i18n="hero.badge"></span>
+            <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5 drop-shadow-lg" data-i18n="hero.title"></h1>
+            <p class="text-lg text-white/90 mb-8 drop-shadow" data-i18n="hero.subtitle"></p>
+            <div class="flex flex-wrap gap-3">
+              <a href="/services.html" class="inline-flex items-center gap-2 bg-white text-[#800020] font-bold px-7 py-3.5 rounded-lg hover:bg-[#F8F6F3] transition shadow-lg" data-i18n="hero.ctaPrimary"></a>
+              <a href="/contact.html" class="inline-flex items-center gap-2 border-2 border-white text-white font-bold px-7 py-3.5 rounded-lg hover:bg-white hover:text-[#800020] transition backdrop-blur-sm" data-i18n="hero.ctaSecondary"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOUVELLE SECTION : image herosection.jpeg -->
+    <section class="py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div data-aos="fade-right" class="relative">
+            <div class="rounded-2xl overflow-hidden shadow-2xl">
+              <img src="/assets/images/hero.jpeg" alt="KAMITE CAF — accompagnement en Italie" class="w-full h-auto object-cover" loading="lazy">
+            </div>
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-[#800020] rounded-2xl -z-10"></div>
+          </div>
+          <div data-aos="fade-left">
+            <span class="inline-block bg-[#800020]/10 text-[#800020] font-semibold text-sm px-4 py-1.5 rounded-full mb-5" data-i18n="hero.badge"></span>
+            <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-4 text-[#171717]" data-i18n="intro.title"></h2>
+            <p class="text-[#78716C] text-lg mb-6" data-i18n="intro.text"></p>
+            <div class="flex flex-wrap gap-3">
+              <a href="/a-propos.html" class="btn-primary" data-i18n="nav.about"></a>
+              <a href="/services.html" class="btn-outline" data-i18n="services.all"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-10 bg-[#F8F6F3] border-y border-[#eee7e0]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="text-center" data-aos="fade-up"><div class="stat-value">12</div><div class="text-sm text-[#78716C] mt-1" data-i18n="stats.services"></div></div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="80"><div class="stat-value">4</div><div class="text-sm text-[#78716C] mt-1" data-i18n="stats.domains"></div></div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="160"><div class="stat-value">2</div><div class="text-sm text-[#78716C] mt-1" data-i18n="stats.languages"></div></div>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="240"><div class="stat-value">2022</div><div class="text-sm text-[#78716C] mt-1" data-i18n="stats.since"></div></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="py-16 lg:py-20 bg-[#F8F6F3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-3 text-[#171717]" data-i18n="services.title"></h2>
+          <p class="text-[#78716C]" data-i18n="services.subtitle"></p>
+        </div>
+        <div id="home-services" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card p-6 flex flex-col" data-html-id="isee-ordinario" data-aos="fade-up">
+            <div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="file-text"></i></div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="srv.iseeOrd"></h3>
+            <p class="text-sm text-[#78716C] flex-1" data-i18n="srv.iseeOrdDesc"></p>
+            <a href="/contact.html?service=isee-ordinario" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+          </article>
+          <article class="card p-6 flex flex-col" data-html-id="isee-universitario" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="graduation-cap"></i></div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="srv.iseeUni"></h3>
+            <p class="text-sm text-[#78716C] flex-1" data-i18n="srv.iseeUniDesc"></p>
+            <a href="/contact.html?service=isee-universitario" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+          </article>
+          <article class="card p-6 flex flex-col" data-html-id="730" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="receipt"></i></div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="srv.730"></h3>
+            <p class="text-sm text-[#78716C] flex-1" data-i18n="srv.730Desc"></p>
+            <a href="/contact.html?service=730" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+          </article>
+          <article class="card p-6 flex flex-col" data-html-id="naspi" data-aos="fade-up" data-aos-delay="240">
+            <div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="briefcase"></i></div>
+            <h3 class="font-bold text-lg mb-2" data-i18n="srv.naspi"></h3>
+            <p class="text-sm text-[#78716C] flex-1" data-i18n="srv.naspiDesc"></p>
+            <a href="/contact.html?service=naspi" class="btn-outline text-sm mt-5 justify-center" data-i18n="services.contact"></a>
+          </article>
+        </div>
+        <div class="text-center mt-10">
+          <a href="/services.html" class="btn-outline" data-i18n="services.all"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-center mb-12 text-[#171717]" data-i18n="why.title"></h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card p-6" data-aos="fade-up"><div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="heart-handshake"></i></div><h3 class="font-bold text-lg mb-2" data-i18n="why.i1t"></h3><p class="text-sm text-[#78716C]" data-i18n="why.i1d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="80"><div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="lightbulb"></i></div><h3 class="font-bold text-lg mb-2" data-i18n="why.i2t"></h3><p class="text-sm text-[#78716C]" data-i18n="why.i2d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="160"><div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="languages"></i></div><h3 class="font-bold text-lg mb-2" data-i18n="why.i3t"></h3><p class="text-sm text-[#78716C]" data-i18n="why.i3d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="240"><div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center mb-4"><i data-lucide="shield-check"></i></div><h3 class="font-bold text-lg mb-2" data-i18n="why.i4t"></h3><p class="text-sm text-[#78716C]" data-i18n="why.i4d"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="py-16 lg:py-20 bg-[#F8F6F3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-center mb-12 text-[#171717]" data-i18n="process.title"></h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card p-6" data-aos="fade-up"><div class="w-10 h-10 rounded-full bg-[#800020] text-white font-bold flex items-center justify-center mb-4">1</div><h3 class="font-bold text-lg mb-2" data-i18n="process.s1t"></h3><p class="text-sm text-[#78716C]" data-i18n="process.s1d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="80"><div class="w-10 h-10 rounded-full bg-[#800020] text-white font-bold flex items-center justify-center mb-4">2</div><h3 class="font-bold text-lg mb-2" data-i18n="process.s2t"></h3><p class="text-sm text-[#78716C]" data-i18n="process.s2d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="160"><div class="w-10 h-10 rounded-full bg-[#800020] text-white font-bold flex items-center justify-center mb-4">3</div><h3 class="font-bold text-lg mb-2" data-i18n="process.s3t"></h3><p class="text-sm text-[#78716C]" data-i18n="process.s3d"></p></div>
+          <div class="card p-6" data-aos="fade-up" data-aos-delay="240"><div class="w-10 h-10 rounded-full bg-[#800020] text-white font-bold flex items-center justify-center mb-4">4</div><h3 class="font-bold text-lg mb-2" data-i18n="process.s4t"></h3><p class="text-sm text-[#78716C]" data-i18n="process.s4d"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-3 text-[#171717]" data-i18n="testimonials.title"></h2>
+          <p class="text-[#78716C]" data-i18n="testimonials.subtitle"></p>
+        </div>
+        <div id="home-testimonials" class="grid md:grid-cols-3 gap-6">
+          <blockquote class="card p-6 testimonial-quote" data-html-id="t1" data-aos="fade-up"><p class="text-[#171717] mb-4 italic" data-i18n="testimonials.m1"></p><footer class="text-sm font-bold text-[#78716C]" data-i18n="testimonials.n1"></footer></blockquote>
+          <blockquote class="card p-6 testimonial-quote" data-html-id="t2" data-aos="fade-up" data-aos-delay="80"><p class="text-[#171717] mb-4 italic" data-i18n="testimonials.m2"></p><footer class="text-sm font-bold text-[#78716C]" data-i18n="testimonials.n2"></footer></blockquote>
+          <blockquote class="card p-6 testimonial-quote" data-html-id="t3" data-aos="fade-up" data-aos-delay="160"><p class="text-[#171717] mb-4 italic" data-i18n="testimonials.m3"></p><footer class="text-sm font-bold text-[#78716C]" data-i18n="testimonials.n3"></footer></blockquote>
+        </div>
+        <div class="text-center mt-10">
+          <a href="/temoignages.html" class="btn-outline" data-i18n="testimonials.all"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTUALITÉS -->
+    <section class="py-16 lg:py-20 bg-[#F8F6F3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-3 text-[#171717]" data-i18n="news.title"></h2>
+          <p class="text-[#78716C]" data-i18n="news.subtitle"></p>
+        </div>
+        <div id="home-articles" class="grid md:grid-cols-3 gap-6">
+          <article class="card overflow-hidden flex flex-col" data-html-id="a1" data-aos="fade-up">
+            <div class="w-full h-48 bg-[#800020]/5"></div>
+            <div class="p-6 flex flex-col flex-1">
+              <span class="bg-[#800020]/10 text-[#800020] font-semibold px-2 py-0.5 rounded text-xs self-start mb-2" data-i18n="news.c1"></span>
+              <h3 class="font-bold text-lg mb-2" data-i18n="news.t1"></h3>
+              <p class="text-sm text-[#78716C] flex-1" data-i18n="news.e1"></p>
+              <a href="/actualites.html" class="text-[#800020] font-semibold text-sm mt-4 inline-flex items-center gap-1" data-i18n="news.readMore"></a>
+            </div>
+          </article>
+          <article class="card overflow-hidden flex flex-col" data-html-id="a2" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-full h-48 bg-[#800020]/5"></div>
+            <div class="p-6 flex flex-col flex-1">
+              <span class="bg-[#800020]/10 text-[#800020] font-semibold px-2 py-0.5 rounded text-xs self-start mb-2" data-i18n="news.c2"></span>
+              <h3 class="font-bold text-lg mb-2" data-i18n="news.t2"></h3>
+              <p class="text-sm text-[#78716C] flex-1" data-i18n="news.e2"></p>
+              <a href="/actualites.html" class="text-[#800020] font-semibold text-sm mt-4 inline-flex items-center gap-1" data-i18n="news.readMore"></a>
+            </div>
+          </article>
+          <article class="card overflow-hidden flex flex-col" data-html-id="a3" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-full h-48 bg-[#800020]/5"></div>
+            <div class="p-6 flex flex-col flex-1">
+              <span class="bg-[#800020]/10 text-[#800020] font-semibold px-2 py-0.5 rounded text-xs self-start mb-2" data-i18n="news.c3"></span>
+              <h3 class="font-bold text-lg mb-2" data-i18n="news.t3"></h3>
+              <p class="text-sm text-[#78716C] flex-1" data-i18n="news.e3"></p>
+              <a href="/actualites.html" class="text-[#800020] font-semibold text-sm mt-4 inline-flex items-center gap-1" data-i18n="news.readMore"></a>
+            </div>
+          </article>
+        </div>
+        <div class="text-center mt-10">
+          <a href="/actualites.html" class="btn-outline" data-i18n="news.all"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 lg:py-20 bg-[#800020] text-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-4" data-i18n="cta.title"></h2>
+        <p class="text-white/80 mb-8" data-i18n="cta.text"></p>
+        <a href="/contact.html" class="inline-flex items-center gap-2 bg-white text-[#800020] font-bold px-7 py-3.5 rounded-lg hover:bg-[#F8F6F3] transition" data-i18n="cta.button"></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initSite } from "/assets/js/main.js";
+    import { loadHomeServicesOverrides } from "/assets/js/services.js";
+    import { loadHomeTestimonialsOverrides } from "/assets/js/testimonials.js";
+    import { loadHomeArticlesOverrides } from "/assets/js/articles.js";
+    await initSite();
+    await Promise.all([loadHomeServicesOverrides(), loadHomeTestimonialsOverrides(), loadHomeArticlesOverrides()]);
+    window.lucide?.createIcons();
+  </script>
+</body>
+</html>

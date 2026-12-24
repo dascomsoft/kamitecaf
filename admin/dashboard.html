@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — KAMITE CAF Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+</head>
+<body class="bg-[#F8F6F3]">
+  <div id="admin-shell"></div>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initAdminPage } from "/assets/js/admin/admin-common.js";
+    import { db } from "/assets/js/firebase.js";
+    import { collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    await initAdminPage("dashboard");
+    const content = document.getElementById("admin-content");
+    content.innerHTML = `
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8" id="stats-grid"><p class="state-loading col-span-full">Chargement…</p></div>
+      <div class="card p-6">
+        <h2 class="font-bold text-lg mb-4 text-[#800020]">Demandes de rendez-vous</h2>
+        <div id="appointments-list"><p class="state-loading">Chargement…</p></div>
+      </div>
+    `;
+    const [services, events, calendar, testimonials, articles, videos, appointments] = await Promise.all([
+      getDocs(collection(db, "services")),
+      getDocs(collection(db, "events")),
+      getDocs(collection(db, "calendar")),
+      getDocs(collection(db, "testimonials")),
+      getDocs(collection(db, "articles")),
+      getDocs(collection(db, "videos")),
+      getDocs(query(collection(db, "appointments"), orderBy("createdAt", "desc"), limit(20)))
+    ]);
+    document.getElementById("stats-grid").innerHTML = [
+      ["Services", services.size, "/admin/services.html", "briefcase"],
+      ["Événements", events.size, "/admin/events.html", "calendar"],
+      ["Échéances", calendar.size, "/admin/calendar.html", "calendar-days"],
+      ["Témoignages", testimonials.size, "/admin/testimonials.html", "message-square"],
+      ["Articles", articles.size, "/admin/articles.html", "file-text"]
+    ].map(([label, count, href, icon]) => `
+      <a href="${href}" class="card p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-lg bg-[#800020]/10 text-[#800020] flex items-center justify-center"><i data-lucide="${icon}"></i></div>
+        <div><div class="text-2xl font-bold">${count}</div><div class="text-sm text-[#78716C]">${label}</div></div>
+      </a>
+    `).join("");
+    const al = document.getElementById("appointments-list");
+    if (appointments.size === 0) al.innerHTML = `<p class="state-empty">Aucune demande.</p>`;
+    else al.innerHTML = `<ul class="divide-y divide-[#eee7e0]">${appointments.docs.map(d => {
+      const a = d.data();
+      const date = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString("fr-FR") : "";
+      return `<li class="py-3"><div class="font-semibold">${escapeHtml(a.name)} ${escapeHtml(a.surname || "")} — ${escapeHtml(a.phone)}</div><div class="text-sm text-[#78716C]">${escapeHtml(a.service || "")}</div><div class="text-xs text-[#78716C] mt-1">${date}</div></li>`;
+    }).join("")}</ul>`;
+    window.lucide?.createIcons();
+    function escapeHtml(s = "") { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier fiscal et administratif 2027 — KAMITE CAF</title>
+  <meta name="description" content="Échéances fiscales, sociales et administratives 2027 en Italie.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+  <style>
+    /* Hero calendrier avec image de fond + overlay bordeaux */
+    .hero-calendar {
+      background-image:
+        linear-gradient(135deg, rgba(128, 0, 32, 0.90) 0%, rgba(165, 42, 69, 0.80) 100%),
+        url('/assets/images/hero.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-calendar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Hover premium sur les cartes d'échéance */
+    .cal-card {
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      border-left: 4px solid #800020;
+    }
+    .cal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(128, 0, 32, 0.15);
+      border-left-color: #A52A45;
+    }
+
+    /* Badge date premium */
+    .cal-date-badge {
+      background: linear-gradient(135deg, #800020 0%, #A52A45 100%);
+      color: #fff;
+      border-radius: .75rem;
+      padding: .75rem 1rem;
+      text-align: center;
+      min-width: 5rem;
+      box-shadow: 0 4px 12px rgba(128, 0, 32, 0.25);
+    }
+    .cal-date-badge .day {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .cal-date-badge .month {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-top: .25rem;
+      opacity: .95;
+    }
+
+    /* Badges catégorie */
+    .cat-badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: .25rem .625rem;
+      border-radius: 9999px;
+    }
+    .cat-fiscal { background: rgba(128, 0, 32, 0.10); color: #800020; }
+    .cat-social { background: rgba(37, 99, 235, 0.10); color: #1d4ed8; }
+    .cat-immigration { background: rgba(5, 150, 105, 0.10); color: #047857; }
+    .cat-autre { background: rgba(120, 113, 108, 0.10); color: #57534e; }
+  </style>
+</head>
+<body>
+  <div id="site-topbar"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO avec background hero.jpeg -->
+    <section class="hero-calendar text-white py-24 lg:py-32">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+        <span class="inline-block bg-white/15 text-white font-semibold text-sm px-4 py-1.5 rounded-full mb-5 backdrop-blur-sm">15 échéances · 2027</span>
+        <h1 class="font-editorial text-3xl lg:text-5xl font-bold mb-4 drop-shadow-lg" data-i18n="calendar.title"></h1>
+        <p class="text-white/90 text-lg lg:text-xl drop-shadow" data-i18n="calendar.subtitle"></p>
+      </div>
+    </section>
+
+    <!-- FILTRES PAR CATÉGORIE -->
+    <section class="py-8 bg-[#F8F6F3] border-b border-[#eee7e0]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-center gap-2" id="calendar-filters">
+          <button class="filter-btn active" data-filter="all">Toutes</button>
+          <button class="filter-btn" data-filter="fiscal">Fiscal</button>
+          <button class="filter-btn" data-filter="social">Social</button>
+          <button class="filter-btn" data-filter="immigration">Immigration</button>
+          <button class="filter-btn" data-filter="autre">Autre</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTE DES ÉCHÉANCES -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase mb-3">Échéances 2027</h2>
+          <p class="text-[#78716C] max-w-2xl mx-auto">Toutes les dates clés à retenir pour vos démarches fiscales, sociales et administratives en Italie.</p>
+        </div>
+
+        <div id="calendar-container" class="space-y-4">
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c1" data-category="social" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">1</div><div class="month">jan 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-social mb-2" data-i18n="calendar.cat.social"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c1t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c1d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c2" data-category="social" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">28</div><div class="month">fév 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-social mb-2" data-i18n="calendar.cat.social"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c2t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c2d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c3" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">1</div><div class="month">mar 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c3t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c3d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c4" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">16</div><div class="month">mar 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c4t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c4d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c5" data-category="social" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">31</div><div class="month">mar 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-social mb-2" data-i18n="calendar.cat.social"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c5t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c5d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c6" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">30</div><div class="month">avr 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c6t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c6d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c7" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">16</div><div class="month">juin 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c7t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c7d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c8" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">30</div><div class="month">juin 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c8t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c8d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c9" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">30</div><div class="month">sep 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c9t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c9d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c10" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">2</div><div class="month">nov 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c10t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c10d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c11" data-category="fiscal" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">30</div><div class="month">nov 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-fiscal mb-2" data-i18n="calendar.cat.fiscal"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c11t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c11d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c12" data-category="social" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">31</div><div class="month">déc 2027</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-social mb-2" data-i18n="calendar.cat.social"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c12t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c12d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c13" data-category="social" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">68</div><div class="month">jours</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-social mb-2" data-i18n="calendar.cat.social"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c13t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c13d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c14" data-category="immigration" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">±60</div><div class="month">jours</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-immigration mb-2" data-i18n="calendar.cat.immigration"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c14t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c14d"></p>
+            </div>
+          </div>
+
+          <div class="card cal-card p-6 flex flex-col sm:flex-row gap-5" data-html-id="c15" data-category="immigration" data-aos="fade-up">
+            <div class="cal-date-badge shrink-0"><div class="day">—</div><div class="month">libre</div></div>
+            <div class="flex-1">
+              <span class="cat-badge cat-immigration mb-2" data-i18n="calendar.cat.immigration"></span>
+              <h3 class="font-bold text-lg mb-1 text-[#171717]" data-i18n="cal.c15t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="cal.c15d"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Note PDF -->
+        <div class="mt-10 p-5 bg-[#F8F6F3] border-l-4 border-[#800020] rounded-r-lg" data-aos="fade-up">
+          <p class="text-sm text-[#57534e] italic" data-i18n="calendar.note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-16 lg:py-24 bg-[#800020] text-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-4" data-i18n="cta.title"></h2>
+        <p class="text-white/80 mb-8 text-lg" data-i18n="cta.text"></p>
+        <a href="/contact.html" class="inline-flex items-center gap-2 bg-white text-[#800020] font-bold px-8 py-4 rounded-lg hover:bg-[#F8F6F3] transition shadow-lg" data-i18n="cta.button"></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initSite } from "/assets/js/main.js";
+    import { loadCalendarOverrides } from "/assets/js/calendar.js";
+    await initSite();
+    await loadCalendarOverrides();
+    window.lucide?.createIcons();
+
+    // Filtres par catégorie
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#calendar-container > [data-category]");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.style.display = match ? "" : "none";
+        });
+      });
+    });
+  </script>
+  <style>
+    /* Boutons de filtre */
+    .filter-btn {
+      padding: .5rem 1rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: .85rem;
+      border: 2px solid #d6d3d1;
+      background: #fff;
+      color: #78716C;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .filter-btn:hover {
+      border-color: #800020;
+      color: #800020;
+    }
+    .filter-btn.active {
+      background: #800020;
+      color: #fff;
+      border-color: #800020;
+    }
+  </style>
+</body>
+</html>

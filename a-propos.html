@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — KAMITE CAF</title>
+  <meta name="description" content="Découvrez KAMITE CAF : mission, valeurs et approche humaine de l'accompagnement administratif, fiscal et social en Italie.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+  <style>
+    /* Hero avec image de fond + overlay bordeaux */
+    .hero-about {
+      background-image:
+        linear-gradient(135deg, rgba(128, 0, 32, 0.88) 0%, rgba(165, 42, 69, 0.78) 100%),
+        url('/assets/images/hero.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-about::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="site-topbar"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-about text-white py-24 lg:py-32">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+        <h1 class="font-editorial text-3xl lg:text-5xl font-bold mb-3 drop-shadow-lg" data-i18n="about.heroTitle"></h1>
+        <p class="italic text-white/95 text-lg lg:text-xl drop-shadow" data-i18n="about.heroSubtitle"></p>
+      </div>
+    </section>
+
+    <!-- PERCHÉ KAMITE CAF — texte + image responsabile.jpg -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.title"></h2>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <!-- Image responsabile.jpg -->
+          <div data-aos="fade-right" class="relative">
+            <div class="rounded-2xl overflow-hidden shadow-2xl">
+              <img src="/assets/images/responsable.jpg" alt="Responsable KAMITE CAF" loading="lazy" class="w-full h-auto object-cover">
+            </div>
+            <div class="absolute -bottom-4 -right-4 w-28 h-28 bg-[#800020] rounded-2xl -z-10"></div>
+          </div>
+          <!-- Texte « Perché Kamite CAF » -->
+          <div data-aos="fade-left">
+            <h3 class="font-editorial text-xl lg:text-2xl font-bold text-[#800020] mb-5 leading-snug" data-i18n="about.lead"></h3>
+            <p class="text-[#171717] mb-5 leading-relaxed text-lg" data-i18n="about.p1"></p>
+            <p class="text-[#171717] leading-relaxed text-lg" data-i18n="about.p2"></p>
+            <div class="mt-8">
+              <a href="/services.html" class="btn-primary" data-i18n="nav.services"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTENAIRES -->
+    <section class="py-16 lg:py-24 bg-[#F8F6F3]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.partnersTitle"></h2>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div class="card p-8 flex items-center justify-center min-h-[140px]" data-aos="fade-up">
+            <img src="/assets/images/kamitelogo.png" alt="CAF UGL S.R.L." class="max-h-16 object-contain">
+          </div>
+          <div class="card p-8 flex items-center justify-center min-h-[140px]" data-aos="fade-up" data-aos-delay="80">
+            <span class="font-editorial text-xl font-bold text-[#800020] text-center" data-i18n="about.partner2"></span>
+          </div>
+          <div class="card p-8 flex items-center justify-center min-h-[140px]" data-aos="fade-up" data-aos-delay="160">
+            <span class="font-editorial text-xl font-bold text-[#800020] text-center" data-i18n="about.partner3"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POURQUOI NOUS CHOISIR -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.whyTitle"></h2>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-8">
+          <div class="card overflow-hidden text-center" data-aos="fade-up">
+            <div class="w-full h-48 overflow-hidden bg-[#800020]/5">
+              <img src="/assets/images/servizio.png" alt="Service sur mesure" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="font-editorial text-xl font-bold text-[#800020] uppercase mb-3" data-i18n="about.why1t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.why1d"></p>
+            </div>
+          </div>
+          <div class="card overflow-hidden text-center" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-full h-48 overflow-hidden bg-[#800020]/5">
+              <img src="/assets/images/multiculturalita.png" alt="Multiculturalité" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="font-editorial text-xl font-bold text-[#800020] uppercase mb-3" data-i18n="about.why2t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.why2d"></p>
+            </div>
+          </div>
+          <div class="card overflow-hidden text-center" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-full h-48 overflow-hidden bg-[#800020]/5">
+              <img src="/assets/images/velocita.png" alt="Rapidité et fiabilité" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <h3 class="font-editorial text-xl font-bold text-[#800020] uppercase mb-3" data-i18n="about.why3t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.why3d"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉQUIPE -->
+    <section class="py-16 lg:py-24 bg-[#F8F6F3]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.teamTitle"></h2>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-8">
+          <div class="card p-6 text-center" data-aos="fade-up">
+            <div class="w-36 h-36 mx-auto rounded-full overflow-hidden bg-[#800020]/10 mb-4 border-4 border-white shadow-lg">
+              <img src="/assets/images/responsabile.jpg" alt="Responsable" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-editorial font-bold text-[#800020] uppercase text-base" data-i18n="about.team1"></h3>
+          </div>
+          <div class="card p-6 text-center" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-36 h-36 mx-auto rounded-full overflow-hidden bg-[#800020]/10 mb-4 border-4 border-white shadow-lg">
+              <img src="/assets/images/assistente.png" alt="Assistant CAF" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-editorial font-bold text-[#800020] uppercase text-base" data-i18n="about.team2"></h3>
+          </div>
+          <div class="card p-6 text-center" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-36 h-36 mx-auto rounded-full overflow-hidden bg-[#800020]/10 mb-4 border-4 border-white shadow-lg">
+              <img src="/assets/images/social-media-manager.png" alt="Social Media Manager" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-editorial font-bold text-[#800020] uppercase text-base" data-i18n="about.team3"></h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTHODE -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.methodTitle"></h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card p-6 relative" data-aos="fade-up">
+            <div class="w-12 h-12 rounded-full bg-[#800020] text-white font-bold text-lg flex items-center justify-center mb-4 shadow-lg">1</div>
+            <h3 class="font-bold mb-2" data-i18n="about.method1t"></h3>
+            <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.method1d"></p>
+          </div>
+          <div class="card p-6 relative" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-12 h-12 rounded-full bg-[#800020] text-white font-bold text-lg flex items-center justify-center mb-4 shadow-lg">2</div>
+            <h3 class="font-bold mb-2" data-i18n="about.method2t"></h3>
+            <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.method2d"></p>
+          </div>
+          <div class="card p-6 relative" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-12 h-12 rounded-full bg-[#800020] text-white font-bold text-lg flex items-center justify-center mb-4 shadow-lg">3</div>
+            <h3 class="font-bold mb-2" data-i18n="about.method3t"></h3>
+            <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.method3d"></p>
+          </div>
+          <div class="card p-6 relative" data-aos="fade-up" data-aos-delay="240">
+            <div class="w-12 h-12 rounded-full bg-[#800020] text-white font-bold text-lg flex items-center justify-center mb-4 shadow-lg">4</div>
+            <h3 class="font-bold mb-2" data-i18n="about.method4t"></h3>
+            <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.method4d"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGAGEMENTS -->
+    <section class="py-16 lg:py-24 bg-[#F8F6F3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.commitmentsTitle"></h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="card overflow-hidden" data-aos="fade-up">
+            <div class="w-full h-36 overflow-hidden bg-[#800020]/5">
+              <img src="/assets/images/isee-ordinario.png" alt="Transparence" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2 text-[#800020]" data-i18n="about.commit1t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.commit1d"></p>
+            </div>
+          </div>
+          <div class="card overflow-hidden" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-full h-36 overflow-hidden bg-[#800020]/5">
+              <img src="/assets/images/assegno-unico.png" alt="Confidentialité" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2 text-[#800020]" data-i18n="about.commit2t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.commit2d"></p>
+            </div>
+          </div>
+          <div class="card overflow-hidden" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-full h-36 overflow-hidden bg-[#800020]/5">
+              <img src="/assets/images/permesso.png" alt="Accessibilité" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2 text-[#800020]" data-i18n="about.commit3t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.commit3d"></p>
+            </div>
+          </div>
+          <div class="card overflow-hidden" data-aos="fade-up" data-aos-delay="240">
+            <div class="w-full h-36 overflow-hidden bg-[#800020]/5">
+              <img src="/assets/images/gestion.png" alt="Proximité" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold mb-2 text-[#800020]" data-i18n="about.commit4t"></h3>
+              <p class="text-sm text-[#78716C] leading-relaxed" data-i18n="about.commit4d"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.faqTitle"></h2>
+        </div>
+        <div class="space-y-3">
+          <details class="card p-5" data-aos="fade-up">
+            <summary class="font-bold cursor-pointer text-[#171717]" data-i18n="about.faq1q"></summary>
+            <p class="mt-3 text-sm text-[#78716C] leading-relaxed" data-i18n="about.faq1a"></p>
+          </details>
+          <details class="card p-5" data-aos="fade-up" data-aos-delay="60">
+            <summary class="font-bold cursor-pointer text-[#171717]" data-i18n="about.faq2q"></summary>
+            <p class="mt-3 text-sm text-[#78716C] leading-relaxed" data-i18n="about.faq2a"></p>
+          </details>
+          <details class="card p-5" data-aos="fade-up" data-aos-delay="120">
+            <summary class="font-bold cursor-pointer text-[#171717]" data-i18n="about.faq3q"></summary>
+            <p class="mt-3 text-sm text-[#78716C] leading-relaxed" data-i18n="about.faq3a"></p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initSite } from "/assets/js/main.js";
+    await initSite();
+    window.lucide?.createIcons();
+  </script>
+</body>
+</html>

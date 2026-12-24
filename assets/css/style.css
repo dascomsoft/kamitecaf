@@ -1,0 +1,332 @@
+/* ============================================================
+   KAMITE CAF — Feuille de style premium
+   Palette : bordeaux dominant, noir, blanc cassé
+   ============================================================ */
+
+:root {
+  --bordeaux: #800020;
+  --bordeaux-clair: #A52A45;
+  --noir: #171717;
+  --blanc: #FFFFFF;
+  --blanc-casse: #F8F6F3;
+  --gris-pierre: #78716C;
+  --bordeaux-10: rgba(128, 0, 32, 0.10);
+  --bordeaux-20: rgba(128, 0, 32, 0.20);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+  color: var(--noir);
+  background: var(--blanc-casse);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* ---------- Boutons ---------- */
+.btn-primary {
+  background: var(--bordeaux);
+  color: #fff;
+  padding: 0.875rem 1.75rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: .95rem;
+}
+.btn-primary:hover {
+  background: var(--bordeaux-clair);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--bordeaux-20);
+}
+.btn-primary:focus-visible { outline: 3px solid var(--bordeaux-clair); outline-offset: 2px; }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+.btn-outline {
+  border: 2px solid var(--bordeaux);
+  color: var(--bordeaux);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  transition: all .2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: .95rem;
+}
+.btn-outline:hover { background: var(--bordeaux); color: #fff; }
+.btn-outline:focus-visible { outline: 3px solid var(--bordeaux-clair); outline-offset: 2px; }
+
+/* ---------- Cartes ---------- */
+.card {
+  background: #fff;
+  border: 1px solid #e7e2dc;
+  border-radius: 0.75rem;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.card:hover {
+  box-shadow: 0 10px 30px var(--bordeaux-10);
+  transform: translateY(-2px);
+}
+
+/* ---------- Header sticky ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #eee7e0;
+}
+
+/* ---------- Lien de navigation ---------- */
+.nav-link {
+  color: var(--noir);
+  font-weight: 600;
+  font-size: .9rem;
+  transition: color .2s;
+  text-decoration: none;
+}
+.nav-link:hover { color: var(--bordeaux); }
+.nav-link.active {
+  color: var(--bordeaux);
+  border-bottom: 2px solid var(--bordeaux);
+  padding-bottom: 2px;
+}
+
+/* ---------- Sélecteur de langue (drapeaux) ---------- */
+.lang-btn {
+  padding: .35rem .5rem;
+  border-radius: .375rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  background: transparent;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all .2s ease;
+  opacity: .55;
+}
+.lang-btn:hover { opacity: 1; }
+.lang-btn.active {
+  opacity: 1;
+  border-color: var(--bordeaux);
+  background: var(--bordeaux-10);
+}
+.lang-btn:focus-visible { outline: 3px solid var(--bordeaux-clair); outline-offset: 2px; }
+
+/* ---------- WhatsApp flottant ---------- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+  transition: transform .2s ease, box-shadow .2s ease;
+  text-decoration: none;
+}
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.6);
+}
+.whatsapp-float:focus-visible { outline: 3px solid #25D366; outline-offset: 3px; }
+.whatsapp-float svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
+
+@media (max-width: 640px) {
+  .whatsapp-float { bottom: 1rem; right: 1rem; width: 3.25rem; height: 3.25rem; }
+  .whatsapp-float svg { width: 1.5rem; height: 1.5rem; }
+}
+
+/* ---------- Admin ---------- */
+.admin-sidebar { background: var(--noir); color: #fff; }
+.admin-sidebar a {
+  color: #d6d3d1;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: none;
+}
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+  background: var(--bordeaux);
+  color: #fff;
+}
+
+/* ---------- Formulaires ---------- */
+.form-input {
+  width: 100%;
+  padding: .75rem 1rem;
+  border: 1px solid #d6d3d1;
+  border-radius: .5rem;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+  font-family: inherit;
+  font-size: .95rem;
+}
+.form-input:focus {
+  outline: none;
+  border-color: var(--bordeaux);
+  box-shadow: 0 0 0 3px var(--bordeaux-10);
+}
+.form-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: .375rem;
+  font-size: .9rem;
+  color: var(--noir);
+}
+.form-error {
+  color: #b91c1c;
+  font-size: .8rem;
+  margin-top: .25rem;
+}
+
+/* ---------- YouTube responsive ---------- */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #000;
+}
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- États ---------- */
+.state-loading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gris-pierre);
+}
+.state-empty {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gris-pierre);
+  font-style: italic;
+}
+.state-error {
+  text-align: center;
+  padding: 2rem;
+  color: #b91c1c;
+}
+
+/* ---------- Accessibilité ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+:focus-visible { outline: 3px solid var(--bordeaux-clair); outline-offset: 2px; }
+
+/* ---------- FAQ ---------- */
+details.card summary { list-style: none; cursor: pointer; }
+details.card summary::-webkit-details-marker { display: none; }
+details.card summary::after {
+  content: "+";
+  float: right;
+  font-weight: 700;
+  color: var(--bordeaux);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+details.card[open] summary::after { content: "−"; }
+
+/* ---------- Calendrier : badge date ---------- */
+.cal-date-badge {
+  background: var(--bordeaux);
+  color: #fff;
+  border-radius: .5rem;
+  padding: .5rem 1rem;
+  text-align: center;
+  min-width: 4.5rem;
+}
+.cal-date-badge .day {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.cal-date-badge .month {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-top: .15rem;
+}
+
+/* ---------- Témoignages : guillemet décoratif ---------- */
+.testimonial-quote::before {
+  content: "\201C";
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--bordeaux);
+  line-height: 1;
+  display: block;
+  margin-bottom: .25rem;
+}
+
+/* ---------- Hero bordeaux premium ---------- */
+.hero-premium {
+  background: linear-gradient(135deg, #800020 0%, #A52A45 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-premium::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ---------- Statistiques ---------- */
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--bordeaux);
+  line-height: 1;
+}
+
+/* ---------- Section divider bordeaux ---------- */
+.section-divider {
+  width: 4rem;
+  height: 3px;
+  background: var(--bordeaux);
+  border-radius: 2px;
+  margin: 0 auto 1.5rem;
+}

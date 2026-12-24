@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualités — KAMITE CAF</title>
+  <meta name="description" content="Actualités, conseils et vidéos YouTube de KAMITE CAF.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" type="image/png" href="/assets/images/kamitelogo.png">
+  <link rel="apple-touch-icon" href="/assets/images/kamitelogo.png">
+  <style>
+    /* Hero actualités avec image de fond + overlay bordeaux */
+    .hero-news {
+      background-image:
+        linear-gradient(135deg, rgba(128, 0, 32, 0.90) 0%, rgba(165, 42, 69, 0.80) 100%),
+        url('/assets/images/hero.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-news::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* Hover premium sur les cartes article */
+    .article-card {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(128, 0, 32, 0.18);
+    }
+    .article-card img,
+    .article-card .img-placeholder {
+      transition: transform .5s ease;
+    }
+    .article-card:hover img,
+    .article-card:hover .img-placeholder {
+      transform: scale(1.06);
+    }
+
+    /* Hover sur les cartes vidéo */
+    .video-card {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(128, 0, 32, 0.18);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-topbar"></div>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO avec background hero.jpeg -->
+    <section class="hero-news text-white py-24 lg:py-32">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+        <span class="inline-block bg-white/15 text-white font-semibold text-sm px-4 py-1.5 rounded-full mb-5 backdrop-blur-sm">Actualités · Conseils · Vidéos</span>
+        <h1 class="font-editorial text-3xl lg:text-5xl font-bold mb-4 drop-shadow-lg" data-i18n="blog.title"></h1>
+        <p class="text-white/90 text-lg lg:text-xl drop-shadow" data-i18n="blog.subtitle"></p>
+      </div>
+    </section>
+
+    <!-- ARTICLES -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase mb-3">Derniers articles</h2>
+          <p class="text-[#78716C] max-w-2xl mx-auto">Conseils et informations utiles sur vos démarches en Italie.</p>
+        </div>
+
+        <div id="articles-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <article class="card article-card overflow-hidden flex flex-col" data-html-id="a1" data-aos="fade-up">
+            <div class="w-full h-48 bg-[#800020]/5 overflow-hidden"></div>
+            <div class="p-6 flex flex-col flex-1">
+              <span class="bg-[#800020]/10 text-[#800020] font-semibold px-3 py-1 rounded-full text-xs self-start mb-3" data-i18n="news.c1"></span>
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="news.t1"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="news.e1"></p>
+              <a href="#" class="text-[#800020] font-semibold text-sm mt-4 inline-flex items-center gap-1 hover:gap-2 transition-all" data-i18n="news.readMore"></a>
+            </div>
+          </article>
+
+          <article class="card article-card overflow-hidden flex flex-col" data-html-id="a2" data-aos="fade-up" data-aos-delay="80">
+            <div class="w-full h-48 bg-[#800020]/5 overflow-hidden"></div>
+            <div class="p-6 flex flex-col flex-1">
+              <span class="bg-[#800020]/10 text-[#800020] font-semibold px-3 py-1 rounded-full text-xs self-start mb-3" data-i18n="news.c2"></span>
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="news.t2"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="news.e2"></p>
+              <a href="#" class="text-[#800020] font-semibold text-sm mt-4 inline-flex items-center gap-1 hover:gap-2 transition-all" data-i18n="news.readMore"></a>
+            </div>
+          </article>
+
+          <article class="card article-card overflow-hidden flex flex-col" data-html-id="a3" data-aos="fade-up" data-aos-delay="160">
+            <div class="w-full h-48 bg-[#800020]/5 overflow-hidden"></div>
+            <div class="p-6 flex flex-col flex-1">
+              <span class="bg-[#800020]/10 text-[#800020] font-semibold px-3 py-1 rounded-full text-xs self-start mb-3" data-i18n="news.c3"></span>
+              <h3 class="font-bold text-lg mb-2 text-[#171717]" data-i18n="news.t3"></h3>
+              <p class="text-sm text-[#78716C] flex-1 leading-relaxed" data-i18n="news.e3"></p>
+              <a href="#" class="text-[#800020] font-semibold text-sm mt-4 inline-flex items-center gap-1 hover:gap-2 transition-all" data-i18n="news.readMore"></a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDÉOS YOUTUBE -->
+    <section class="py-16 lg:py-24 bg-[#F8F6F3]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase mb-3" data-i18n="news.videosTitle"></h2>
+          <p class="text-[#78716C] max-w-2xl mx-auto" data-i18n="news.videosSubtitle"></p>
+        </div>
+
+        <div id="videos-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card video-card overflow-hidden" data-html-id="v1" data-aos="fade-up">
+            <div class="video-wrapper">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-[#171717]">Video placeholder</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-16 lg:py-24 bg-[#800020] text-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-4" data-i18n="cta.title"></h2>
+        <p class="text-white/80 mb-8 text-lg" data-i18n="cta.text"></p>
+        <a href="/contact.html" class="inline-flex items-center gap-2 bg-white text-[#800020] font-bold px-8 py-4 rounded-lg hover:bg-[#F8F6F3] transition shadow-lg" data-i18n="cta.button"></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module">
+    import { initSite } from "/assets/js/main.js";
+    import { loadArticlesOverrides } from "/assets/js/articles.js";
+    import { loadVideosOverrides } from "/assets/js/videos.js";
+    await initSite();
+    await Promise.all([loadArticlesOverrides(), loadVideosOverrides()]);
+    window.lucide?.createIcons();
+  </script>
+</body>
+</html>
