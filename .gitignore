@@ -3,7 +3,7 @@
 .env.*.local
 !.env.example
 
-assets/js/env.js
+#assets/js/env.js
 
 .firebase/
 firebase-debug.log
