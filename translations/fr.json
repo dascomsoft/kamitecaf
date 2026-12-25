@@ -356,8 +356,25 @@
       "videos": "Vidéos",
       "events": "Événements",
       "appointments": "Demandes de rendez-vous",
+      "account": "Mon compte",
       "logout": "Déconnexion",
       "backToSite": "Retour au site"
+    },
+    "account": {
+      "title": "Mon compte",
+      "email": "E-mail",
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "submit": "Changer le mot de passe",
+      "sending": "Enregistrement...",
+      "success": "Mot de passe changé avec succès.",
+      "error": "Erreur lors du changement de mot de passe.",
+      "wrongPassword": "Mot de passe actuel incorrect.",
+      "weakPassword": "Le nouveau mot de passe doit contenir au moins 6 caractères.",
+      "mismatch": "Les deux mots de passe ne correspondent pas.",
+      "required": "Tous les champs sont obligatoires.",
+      "note": "Pour des raisons de sécurité, vous serez déconnecté après le changement. Reconnectez-vous avec le nouveau mot de passe."
     },
     "common": {
       "add": "Ajouter",

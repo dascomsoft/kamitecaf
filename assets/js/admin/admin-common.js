@@ -22,15 +22,13 @@ function renderShell(active, user) {
     { id: "calendar", href: "/admin/calendar.html", label: t("admin.dashboard.calendar"), icon: "calendar-days" },
     { id: "testimonials", href: "/admin/testimonials.html", label: t("admin.dashboard.testimonials"), icon: "message-square" },
     { id: "articles", href: "/admin/articles.html", label: t("admin.dashboard.articles"), icon: "file-text" },
-    { id: "videos", href: "/admin/videos.html", label: t("admin.dashboard.videos"), icon: "video" }
+    { id: "videos", href: "/admin/videos.html", label: t("admin.dashboard.videos"), icon: "video" },
+    { id: "account", href: "/admin/account.html", label: t("admin.dashboard.account"), icon: "user" }
   ];
 
   shell.innerHTML = `
     <div class="min-h-screen flex">
-      <!-- Overlay mobile -->
       <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
-
-      <!-- Sidebar -->
       <aside id="admin-sidebar" class="admin-sidebar w-64 shrink-0 fixed lg:static inset-y-0 left-0 z-40 flex flex-col p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
         <div class="flex items-center justify-between mb-8 px-2">
           <div class="font-editorial text-xl font-bold">KAMITE <span class="text-[#A52A45]">CAF</span></div>
@@ -45,7 +43,6 @@ function renderShell(active, user) {
         <button id="logout-btn" class="btn-outline mt-2 justify-center text-sm"><i data-lucide="log-out"></i> ${t("admin.dashboard.logout")}</button>
       </aside>
 
-      <!-- Main -->
       <div class="flex-1 min-w-0 flex flex-col">
         <header class="bg-white border-b border-[#eee7e0] px-4 lg:px-8 h-16 flex items-center justify-between sticky top-0 z-20">
           <div class="flex items-center gap-2">
@@ -88,7 +85,6 @@ function renderShell(active, user) {
   closeBtn?.addEventListener("click", closeSidebar);
   overlay?.addEventListener("click", closeSidebar);
 
-  // Fermer la sidebar après clic sur un lien (mobile)
   sidebar.querySelectorAll("nav a").forEach(a => {
     a.addEventListener("click", () => {
       if (window.innerWidth < 1024) closeSidebar();

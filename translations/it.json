@@ -356,8 +356,25 @@
       "videos": "Video",
       "events": "Eventi",
       "appointments": "Richieste di appuntamento",
+      "account": "Il mio account",
       "logout": "Disconnetti",
       "backToSite": "Torna al sito"
+    },
+    "account": {
+      "title": "Il mio account",
+      "email": "E-mail",
+      "currentPassword": "Password attuale",
+      "newPassword": "Nuova password",
+      "confirmPassword": "Conferma nuova password",
+      "submit": "Cambia password",
+      "sending": "Salvataggio...",
+      "success": "Password cambiata con successo.",
+      "error": "Errore durante il cambio password.",
+      "wrongPassword": "Password attuale errata.",
+      "weakPassword": "La nuova password deve contenere almeno 6 caratteri.",
+      "mismatch": "Le due password non corrispondono.",
+      "required": "Tutti i campi sono obbligatori.",
+      "note": "Per motivi di sicurezza, verrai disconnesso dopo il cambio. Accedi con la nuova password."
     },
     "common": {
       "add": "Aggiungi",
