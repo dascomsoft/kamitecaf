@@ -4,6 +4,7 @@
 !.env.example
 
 #assets/js/env.js
+serviceAccountKey.json
 
 .firebase/
 firebase-debug.log

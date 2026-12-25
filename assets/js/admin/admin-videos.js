@@ -1,6 +1,6 @@
 // assets/js/admin/admin-videos.js
 import { db } from "../firebase.js";
-import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, getDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { t } from "../language.js";
 import { extractYouTubeId } from "../videos.js";
 
@@ -10,7 +10,7 @@ export async function initVideosAdmin() {
   const content = document.getElementById("admin-content");
   content.innerHTML = `
     <div class="flex justify-between items-center mb-6">
-      <p class="text-[#78716C] text-sm">Gestion des vidéos YouTube (surcharges Firestore).</p>
+      <p class="text-[#78716C] text-sm">Gestion des vidéos YouTube.</p>
       <button id="add-btn" class="btn-primary text-sm"><i data-lucide="plus"></i> ${t("admin.common.add")}</button>
     </div>
     <div id="form-panel" class="card p-6 mb-6 hidden"></div>
@@ -24,68 +24,69 @@ export async function initVideosAdmin() {
 async function loadList() {
   const panel = document.getElementById("list-panel");
   try {
-    const q = query(collection(db, "videos"), orderBy("updatedAt", "desc"));
-    const snap = await getDocs(q);
-    if (snap.empty) { panel.innerHTML = `<p class="state-empty">${t("admin.common.empty")}</p>`; return; }
+    const snap = await getDocs(collection(db, "videos"));
+    if (snap.empty) {
+      panel.innerHTML = `<p class="state-empty">${t("admin.common.empty")}</p>`;
+      return;
+    }
+    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
     panel.innerHTML = `
-      <div class="overflow-x-auto"><table class="w-full text-sm">
-        <thead class="text-left border-b border-[#eee7e0]"><tr>
-          <th class="py-2 pr-4">${t("admin.common.htmlId")}</th>
-          <th class="py-2 pr-4">${t("admin.common.titleFr")}</th>
-          <th class="py-2 pr-4">${t("admin.common.status")}</th>
-          <th class="py-2 pr-4">${t("admin.common.actions")}</th>
-        </tr></thead>
-        <tbody>${snap.docs.map(d => {
-          const s = d.data();
-          return `<tr class="border-b border-[#eee7e0]">
-            <td class="py-3 pr-4 font-mono text-xs">${escapeHtml(s.htmlId || "—")}</td>
-            <td class="py-3 pr-4">${escapeHtml(s.title?.fr || "—")}</td>
-            <td class="py-3 pr-4"><span class="text-xs px-2 py-0.5 rounded ${s.status === "deleted" ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"}">${s.status === "deleted" ? t("admin.common.deleted") : t("admin.common.published")}</span></td>
-            <td class="py-3 pr-4 flex gap-2">
-              <button class="btn-outline text-xs" data-edit="${d.id}">${t("admin.common.edit")}</button>
-              <button class="text-red-700 text-xs font-bold" data-delete="${d.id}">${t("admin.common.delete")}</button>
-            </td></tr>`;
-        }).join("")}</tbody>
-      </table></div>
+      <div class="space-y-3">
+        ${items.map(v => `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 border border-[#eee7e0] rounded-lg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1 flex-wrap">
+                <h3 class="font-bold text-[#171717] break-words">${escapeHtml(v.title?.fr || "—")}</h3>
+                <span class="text-xs px-2 py-0.5 rounded flex-shrink-0 ${v.status === "deleted" ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800"}">${v.status === "deleted" ? "Masqué" : "Actif"}</span>
+              </div>
+              <p class="text-sm text-[#78716C] truncate">${escapeHtml(v.youtubeUrl || "")}</p>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              <button class="btn-outline text-xs" data-edit="${v.id}">${t("admin.common.edit")}</button>
+              <button class="text-red-700 text-xs font-bold px-3 py-2 hover:bg-red-50 rounded" data-delete="${v.id}">${t("admin.common.delete")}</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
     `;
     panel.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => openForm(b.dataset.edit)));
     panel.querySelectorAll("[data-delete]").forEach(b => b.addEventListener("click", () => remove(b.dataset.delete)));
-  } catch (e) { console.error(e); panel.innerHTML = `<p class="state-error">${t("admin.common.error")}</p>`; }
+  } catch (e) {
+    console.error("[admin-videos] loadList error:", e);
+    panel.innerHTML = `<p class="state-error">${t("admin.common.error")} — ${escapeHtml(e.message || "")}</p>`;
+  }
 }
 
 async function openForm(id = null) {
   editingId = id;
   const panel = document.getElementById("form-panel");
-  let s = { htmlId: "", title: { fr: "", it: "" }, youtubeUrl: "", status: "published" };
+  let v = { htmlId: "", title: { fr: "", it: "" }, youtubeUrl: "", status: "published" };
   if (id) {
     const snap = await getDoc(doc(db, "videos", id));
-    if (snap.exists()) s = { ...s, ...snap.data() };
+    if (snap.exists()) v = { ...v, ...snap.data() };
   }
   panel.classList.remove("hidden");
   panel.innerHTML = `
     <h2 class="font-bold text-lg mb-4">${id ? t("admin.common.edit") : t("admin.common.add")}</h2>
     <form id="entity-form" class="space-y-4">
-      <div>
-        <label class="form-label">${t("admin.common.htmlId")}</label>
-        <input class="form-input" name="htmlId" value="${escapeAttr(s.htmlId || "")}" required ${id ? "readonly" : ""}>
-        <p class="text-xs text-[#78716C] mt-1">${t("admin.common.htmlIdHint")}</p>
-      </div>
+      <input type="hidden" name="htmlId" value="${escapeAttr(v.htmlId || "")}">
       <div class="grid sm:grid-cols-2 gap-4">
-        <div><label class="form-label">${t("admin.common.titleFr")}</label><input class="form-input" name="titleFr" value="${escapeAttr(s.title?.fr || "")}" required></div>
-        <div><label class="form-label">${t("admin.common.titleIt")}</label><input class="form-input" name="titleIt" value="${escapeAttr(s.title?.it || "")}" required></div>
+        <div><label class="form-label">${t("admin.common.titleFr")}</label><input class="form-input" name="titleFr" value="${escapeAttr(v.title?.fr || "")}" required></div>
+        <div><label class="form-label">${t("admin.common.titleIt")}</label><input class="form-input" name="titleIt" value="${escapeAttr(v.title?.it || "")}" required></div>
       </div>
       <div>
         <label class="form-label">${t("admin.common.youtubeUrl")}</label>
-        <input class="form-input" name="youtubeUrl" value="${escapeAttr(s.youtubeUrl || "")}" placeholder="https://www.youtube.com/watch?v=..." required>
+        <input class="form-input" name="youtubeUrl" value="${escapeAttr(v.youtubeUrl || "")}" placeholder="https://www.youtube.com/watch?v=..." required>
       </div>
       <div>
         <label class="form-label">${t("admin.common.status")}</label>
         <select class="form-input" name="status">
-          <option value="published" ${s.status === "published" ? "selected" : ""}>${t("admin.common.published")}</option>
-          <option value="deleted" ${s.status === "deleted" ? "selected" : ""}>${t("admin.common.deleted")}</option>
+          <option value="published" ${v.status === "published" ? "selected" : ""}>${t("admin.common.published")}</option>
+          <option value="deleted" ${v.status === "deleted" ? "selected" : ""}>${t("admin.common.deleted")}</option>
         </select>
       </div>
-      <div class="flex gap-3">
+      <div class="flex gap-3 flex-wrap">
         <button type="submit" class="btn-primary text-sm">${t("admin.common.save")}</button>
         <button type="button" id="cancel-btn" class="btn-outline text-sm">${t("admin.common.cancel")}</button>
       </div>
@@ -101,19 +102,23 @@ async function save(e) {
   const f = e.target;
   if (!extractYouTubeId(f.youtubeUrl.value.trim())) { alert(t("admin.common.youtubeInvalid")); return; }
   const data = {
-    htmlId: f.htmlId.value.trim(),
     title: { fr: f.titleFr.value.trim(), it: f.titleIt.value.trim() },
     youtubeUrl: f.youtubeUrl.value.trim(),
     status: f.status.value,
     updatedAt: serverTimestamp()
   };
   try {
-    if (editingId) await updateDoc(doc(db, "videos", editingId), data);
-    else await addDoc(collection(db, "videos"), data);
+    if (editingId) {
+      await updateDoc(doc(db, "videos", editingId), data);
+    } else {
+      data.htmlId = "v-" + Date.now();
+      data.createdAt = serverTimestamp();
+      await addDoc(collection(db, "videos"), data);
+    }
     document.getElementById("form-panel").classList.add("hidden");
     editingId = null;
     await loadList();
-  } catch (err) { console.error(err); alert(t("admin.common.error")); }
+  } catch (err) { console.error(err); alert(t("admin.common.error") + " " + (err.message || "")); }
 }
 
 async function remove(id) {

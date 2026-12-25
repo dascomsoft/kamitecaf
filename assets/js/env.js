@@ -13,6 +13,6 @@ export const ENV = {
   "WHATSAPP_NUMBER": "+393420234568",
   "WHATSAPP_MESSAGE_FR": "Bonjour KAMITE CAF, je souhaite des avoir informations.",
   "WHATSAPP_MESSAGE_IT": "Ciao KAMITE CAF, vorrei avere informazioni.",
-  "ADMIN_UID": "REMPLACER_PAR_UID_ADMIN",
+  "ADMIN_UID": "2I7agSfDh9NYtbgi6ZQXiMz0cNb2",
   "SITE_URL": "https://kamite-caf.web.app"
 };
