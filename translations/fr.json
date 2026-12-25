@@ -21,6 +21,7 @@
     "whatsapp": "WhatsApp"
   },
   "hero": {
+    "authLabel": "CENTRO AUTORIZZATO CAF UGL",
     "badge": "Accompagnement fiscal, administratif et social en Italie",
     "title": "Vos démarches en Italie, accompagnées avec clarté et humanité",
     "subtitle": "KAMITE CAF vous guide pas à pas dans vos démarches fiscales, sociales et administratives. Un accompagnement de proximité, en français et en italien.",
@@ -28,10 +29,14 @@
     "ctaSecondary": "Nous contacter"
   },
   "stats": {
-    "services": "Services proposés",
-    "domains": "Domaines de compétence",
-    "languages": "Langues d'assistance",
-    "since": "Depuis"
+    "isee": "550 dossiers ISEE",
+    "iseeLabel": "Pratiche ISEE traitées",
+    "730": "200 dossiers Modello 730",
+    "730Label": "Pratiche Modello 730 traitées",
+    "languages": "Assistance en 3 langues",
+    "languagesLabel": "Italien · Français · Anglais",
+    "since": "Depuis 2022",
+    "sinceLabel": "À vos côtés"
   },
   "intro": {
     "title": "KAMITE CAF, à vos côtés",

@@ -21,6 +21,7 @@
     "whatsapp": "WhatsApp"
   },
   "hero": {
+    "authLabel": "CENTRO AUTORIZZATO CAF UGL",
     "badge": "Assistenza fiscale, amministrativa e sociale in Italia",
     "title": "Le tue pratiche in Italia, accompagnate con chiarezza e umanità",
     "subtitle": "KAMITE CAF ti guida passo dopo passo nelle pratiche fiscali, sociali e amministrative. Un accompagnamento di prossimità, in francese e in italiano.",
@@ -28,10 +29,14 @@
     "ctaSecondary": "Contattaci"
   },
   "stats": {
-    "services": "Servizi offerti",
-    "domains": "Aree di competenza",
-    "languages": "Lingue di assistenza",
-    "since": "Dal"
+    "isee": "550 pratiche ISEE",
+    "iseeLabel": "Pratiche ISEE gestite",
+    "730": "200 pratiche Modello 730",
+    "730Label": "Pratiche Modello 730 gestite",
+    "languages": "Assistenza in 3 lingue",
+    "languagesLabel": "Italiano · Francese · Inglese",
+    "since": "Dal 2022",
+    "sinceLabel": "Al tuo fianco"
   },
   "intro": {
     "title": "KAMITE CAF, al tuo fianco",

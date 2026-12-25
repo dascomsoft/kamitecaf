@@ -31,12 +31,13 @@ function renderTopbar() {
   mount.innerHTML = `
     <div class="bg-[#171717] text-white text-xs sm:text-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
-        <span class="font-semibold">${t("topbar.promo")}</span>
+        <span class="font-bold tracking-wider uppercase text-[#A52A45]">CENTRO AUTORIZZATO CAF UGL</span>
         <a href="tel:+${WHATSAPP_NUMBER}" class="border border-white/40 rounded-md px-3 py-1.5 hover:bg-white hover:text-[#171717] transition font-semibold">${t("topbar.call")}</a>
       </div>
     </div>
   `;
 }
+
 function renderHeader() {
   const mount = document.getElementById("site-header");
   if (!mount) return;
@@ -98,11 +99,6 @@ function renderHeader() {
   mount.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
 }
 
-
-
-
-
-
 function renderFooter() {
   const mount = document.getElementById("site-footer");
   if (!mount) return;
@@ -134,7 +130,9 @@ function renderFooter() {
           </div>
           <div>
             <h3 class="font-bold mb-3">${t("nav.admin")}</h3>
-            <a href="/admin/login.html" class="text-sm text-gray-300 hover:text-white inline-flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4"></i> ${t("admin.login.submit")}</a>
+            <a href="/admin/login.html" class="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white border border-gray-600 rounded-lg px-4 py-2 hover:border-white transition">
+              <i data-lucide="lock" class="w-4 h-4"></i> ${t("admin.login.submit")}
+            </a>
           </div>
         </div>
         <div class="border-t border-gray-700 mt-10 pt-6 text-center text-xs text-gray-400">© ${new Date().getFullYear()} KAMITE CAF — ${t("footer.rights")}</div>
@@ -163,7 +161,6 @@ function initMobileMenu() {
   const menu = document.getElementById("mobile-menu");
   if (!btn || !menu) return;
 
-  // ✅ Évite d'attacher l'événement plusieurs fois
   if (btn.dataset.menuBound === "true") return;
   btn.dataset.menuBound = "true";
 
