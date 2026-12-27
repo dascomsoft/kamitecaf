@@ -65,33 +65,21 @@
 
     <!-- STATS -->
     <section class="py-12 bg-white border-y border-[#eee7e0]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="text-center" data-aos="fade-up">
-          <div class="stat-value">550</div>
-          <div class="text-sm text-[#78716C] mt-2 font-semibold" data-i18n="stats.isee"></div>
-        </div>
-        <div class="text-center" data-aos="fade-up" data-aos-delay="80">
-          <div class="stat-value">200</div>
-          <div class="text-sm text-[#78716C] mt-2 font-semibold" data-i18n="stats.730"></div>
-        </div>
-        <div class="text-center" data-aos="fade-up" data-aos-delay="160">
-          <div class="stat-value">3</div>
-          <div class="text-sm text-[#78716C] mt-2 font-semibold" data-i18n="stats.languages"></div>
-        </div>
-        <div class="text-center" data-aos="fade-up" data-aos-delay="240">
-          <div class="stat-value">2022</div>
-          <div class="text-sm text-[#78716C] mt-2 font-semibold" data-i18n="stats.since"></div>
-        </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8" id="stats-grid">
+        <div class="text-center"><div class="stat-value">550</div><div class="text-sm text-[#78716C] mt-2 font-semibold">dossiers ISEE</div></div>
+        <div class="text-center"><div class="stat-value">200</div><div class="text-sm text-[#78716C] mt-2 font-semibold">dossiers Modello 730</div></div>
+        <div class="text-center"><div class="stat-value">3</div><div class="text-sm text-[#78716C] mt-2 font-semibold">langues d'assistance</div></div>
+        <div class="text-center"><div class="stat-value">2022</div><div class="text-sm text-[#78716C] mt-2 font-semibold">à vos côtés depuis</div></div>
       </div>
     </section>
 
-    <!-- PRÉSENTATION + hero.jpeg -->
+    <!-- PRÉSENTATION -->
     <section class="py-16 lg:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-2 gap-12 items-center">
           <div data-aos="fade-right" class="relative">
             <div class="rounded-2xl overflow-hidden shadow-2xl">
-              <img src="/assets/images/hero.jpeg" alt="KAMITE CAF — accompagnement en Italie" class="w-full h-auto object-cover" loading="lazy">
+              <img src="/assets/images/hero.jpeg" alt="KAMITE CAF" class="w-full h-auto object-cover" loading="lazy">
             </div>
             <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-[#800020] rounded-2xl -z-10"></div>
           </div>
@@ -179,8 +167,19 @@
       </div>
     </section>
 
-    <!-- ACTUALITÉS -->
+    <!-- FAQ -->
     <section class="py-16 lg:py-24 bg-[#F8F6F3]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <div class="section-divider"></div>
+          <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase" data-i18n="about.faqTitle"></h2>
+        </div>
+        <div id="faq-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ACTUALITÉS -->
+    <section class="py-16 lg:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12" data-aos="fade-up">
           <h2 class="font-editorial text-2xl lg:text-3xl font-bold mb-3 text-[#171717]" data-i18n="news.title"></h2>
@@ -213,8 +212,35 @@
     import { loadHomeServicesOverrides } from "/assets/js/services.js";
     import { loadHomeTestimonialsOverrides } from "/assets/js/testimonials.js";
     import { loadHomeArticlesOverrides } from "/assets/js/articles.js";
+    import { loadSettings, getSetting } from "/assets/js/site-settings.js";
+    import { loadFaq } from "/assets/js/faq.js";
+
     await initSite();
+    await loadSettings();
+
+    // Appliquer les settings aux éléments du hero, stats, intro
+    document.querySelectorAll('[data-i18n="hero.authLabel"]').forEach(el => el.textContent = getSetting("hero.authLabel", el.textContent));
+    document.querySelectorAll('[data-i18n="hero.badge"]').forEach(el => el.textContent = getSetting("hero.badge", el.textContent));
+    document.querySelectorAll('[data-i18n="hero.title"]').forEach(el => el.textContent = getSetting("hero.title", el.textContent));
+    document.querySelectorAll('[data-i18n="hero.subtitle"]').forEach(el => el.textContent = getSetting("hero.subtitle", el.textContent));
+    document.querySelectorAll('[data-i18n="hero.ctaPrimary"]').forEach(el => el.textContent = getSetting("hero.ctaPrimary", el.textContent));
+    document.querySelectorAll('[data-i18n="hero.ctaSecondary"]').forEach(el => el.textContent = getSetting("hero.ctaSecondary", el.textContent));
+    document.querySelectorAll('[data-i18n="intro.title"]').forEach(el => el.textContent = getSetting("intro.title", el.textContent));
+    document.querySelectorAll('[data-i18n="intro.text"]').forEach(el => el.textContent = getSetting("intro.text", el.textContent));
+
+    // Stats
+    const statsEl = document.getElementById("stats-grid");
+    if (statsEl) {
+      statsEl.innerHTML = `
+        <div class="text-center"><div class="stat-value">${getSetting("stats.isee", "550")}</div><div class="text-sm text-[#78716C] mt-2 font-semibold">${getSetting("stats.iseeLabel", "")}</div></div>
+        <div class="text-center"><div class="stat-value">${getSetting("stats.m730", "200")}</div><div class="text-sm text-[#78716C] mt-2 font-semibold">${getSetting("stats.m730Label", "")}</div></div>
+        <div class="text-center"><div class="stat-value">${getSetting("stats.languages", "3")}</div><div class="text-sm text-[#78716C] mt-2 font-semibold">${getSetting("stats.languagesLabel", "")}</div></div>
+        <div class="text-center"><div class="stat-value">${getSetting("stats.since", "2022")}</div><div class="text-sm text-[#78716C] mt-2 font-semibold">${getSetting("stats.sinceLabel", "")}</div></div>
+      `;
+    }
+
     await Promise.all([loadHomeServicesOverrides(), loadHomeTestimonialsOverrides(), loadHomeArticlesOverrides()]);
+    await loadFaq("faq-container");
     window.lucide?.createIcons();
   </script>
 </body>

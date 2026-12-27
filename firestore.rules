@@ -7,29 +7,22 @@ service cloud.firestore {
     }
 
     function isContentCollection(c) {
-      return c in ['services','events','calendar','testimonials','articles','videos'];
+      return c in ['services','events','calendar','testimonials','articles','videos','faq','team','partners'];
     }
 
-    // Lecture : admin peut tout lire ; public peut lire les contenus publiés
-    // Écriture : admin uniquement
     match /{collection}/{docId} {
-      allow read: if isContentCollection(collection) && (
-        isAdmin() ||
-        (resource != null && resource.data.status == 'published')
-      );
+      allow read: if isContentCollection(collection) && (isAdmin() || (resource != null && resource.data.status == 'published'));
       allow write: if isContentCollection(collection) && isAdmin();
     }
 
-    // Demandes de rendez-vous
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     match /appointments/{docId} {
       allow read: if isAdmin();
-      allow create: if
-        request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 200 &&
-        request.resource.data.surname is string && request.resource.data.surname.size() > 0 && request.resource.data.surname.size() < 200 &&
-        request.resource.data.phone is string && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() < 50 &&
-        request.resource.data.service is string && request.resource.data.service.size() > 0 &&
-        request.resource.data.status == 'new' &&
-        request.resource.data.createdAt == request.time;
+      allow create: if request.resource.data.keys().hasAll(['name','surname','phone','service','status','createdAt']);
       allow update, delete: if isAdmin();
     }
   }
