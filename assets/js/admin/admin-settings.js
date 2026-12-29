@@ -17,13 +17,14 @@ export async function initSettingsAdmin() {
 
   content.innerHTML = `
     <form id="settings-form" class="space-y-6 max-w-4xl">
+
       <!-- TOPBAR -->
       <div class="card p-6">
         <h2 class="font-bold text-lg mb-4 text-[#800020]">Topbar (bandeau noir)</h2>
         <div class="grid sm:grid-cols-2 gap-4">
-          <div><label class="form-label">Texte à gauche (ex: CENTRO AUTORIZZATO CAF UGL)</label><input class="form-input" name="topbar.authLabel" value="${escapeAttr(v(s, "topbar.authLabel"))}"></div>
-          <div><label class="form-label">Texte à droite (ex: Info : 342 023 4568)</label><input class="form-input" name="topbar.call" value="${escapeAttr(v(s, "topbar.call"))}"></div>
-          <div><label class="form-label">Numéro de téléphone (sans espaces, ex: 393420234568)</label><input class="form-input" name="topbar.phone" value="${escapeAttr(v(s, "topbar.phone"))}"></div>
+          <div><label class="form-label">Texte à gauche</label><input class="form-input" name="topbar.authLabel" value="${escapeAttr(v(s, "topbar.authLabel"))}"></div>
+          <div><label class="form-label">Texte à droite</label><input class="form-input" name="topbar.call" value="${escapeAttr(v(s, "topbar.call"))}"></div>
+          <div><label class="form-label">Numéro de téléphone (sans espaces)</label><input class="form-input" name="topbar.phone" value="${escapeAttr(v(s, "topbar.phone"))}"></div>
         </div>
       </div>
 
@@ -31,7 +32,7 @@ export async function initSettingsAdmin() {
       <div class="card p-6">
         <h2 class="font-bold text-lg mb-4 text-[#800020]">Hero (accueil)</h2>
         <div class="space-y-4">
-          <div><label class="form-label">Badge autorisation (ex: CENTRO AUTORIZZATO CAF UGL)</label><input class="form-input" name="hero.authLabel" value="${escapeAttr(v(s, "hero.authLabel"))}"></div>
+          <div><label class="form-label">Badge autorisation</label><input class="form-input" name="hero.authLabel" value="${escapeAttr(v(s, "hero.authLabel"))}"></div>
           <div><label class="form-label">Badge secondaire</label><input class="form-input" name="hero.badge" value="${escapeAttr(v(s, "hero.badge"))}"></div>
           <div><label class="form-label">Titre principal</label><textarea class="form-input" name="hero.title" rows="2">${escapeHtml(v(s, "hero.title"))}</textarea></div>
           <div><label class="form-label">Sous-titre</label><textarea class="form-input" name="hero.subtitle" rows="2">${escapeHtml(v(s, "hero.subtitle"))}</textarea></div>
@@ -66,6 +67,63 @@ export async function initSettingsAdmin() {
         </div>
       </div>
 
+      <!-- EVENTS — AGENDA -->
+      <div class="card p-6">
+        <h2 class="font-bold text-lg mb-4 text-[#800020]">Événements — Prochains rendez-vous</h2>
+        <div class="space-y-4">
+          <div><label class="form-label">Titre</label><input class="form-input" name="events.agendaTitle" value="${escapeAttr(v(s, "events.agendaTitle"))}"></div>
+          <div><label class="form-label">Texte</label><textarea class="form-input" name="events.agendaText" rows="3">${escapeHtml(v(s, "events.agendaText"))}</textarea></div>
+        </div>
+      </div>
+
+      <!-- EVENTS — FAQ -->
+      <div class="card p-6">
+        <h2 class="font-bold text-lg mb-4 text-[#800020]">Événements — FAQ</h2>
+        <div class="space-y-4">
+          <div><label class="form-label">Titre de la section</label><input class="form-input" name="events.faqTitle" value="${escapeAttr(v(s, "events.faqTitle"))}"></div>
+          <div class="border-t border-[#eee7e0] pt-4">
+            <h3 class="font-bold text-sm mb-2">Question 1</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="form-label">Question</label><input class="form-input" name="events.faq1q" value="${escapeAttr(v(s, "events.faq1q"))}"></div>
+              <div><label class="form-label">Réponse</label><textarea class="form-input" name="events.faq1a" rows="2">${escapeHtml(v(s, "events.faq1a"))}</textarea></div>
+            </div>
+          </div>
+          <div class="border-t border-[#eee7e0] pt-4">
+            <h3 class="font-bold text-sm mb-2">Question 2</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="form-label">Question</label><input class="form-input" name="events.faq2q" value="${escapeAttr(v(s, "events.faq2q"))}"></div>
+              <div><label class="form-label">Réponse</label><textarea class="form-input" name="events.faq2a" rows="2">${escapeHtml(v(s, "events.faq2a"))}</textarea></div>
+            </div>
+          </div>
+          <div class="border-t border-[#eee7e0] pt-4">
+            <h3 class="font-bold text-sm mb-2">Question 3</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label class="form-label">Question</label><input class="form-input" name="events.faq3q" value="${escapeAttr(v(s, "events.faq3q"))}"></div>
+              <div><label class="form-label">Réponse</label><textarea class="form-input" name="events.faq3a" rows="2">${escapeHtml(v(s, "events.faq3a"))}</textarea></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ ACCUEIL / À PROPOS -->
+      <div class="card p-6">
+        <h2 class="font-bold text-lg mb-4 text-[#800020]">FAQ (accueil / à propos)</h2>
+        <div class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="form-label">Question 1</label><input class="form-input" name="faq.faq1q" value="${escapeAttr(v(s, "faq.faq1q"))}"></div>
+            <div><label class="form-label">Réponse 1</label><textarea class="form-input" name="faq.faq1a" rows="2">${escapeHtml(v(s, "faq.faq1a"))}</textarea></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="form-label">Question 2</label><input class="form-input" name="faq.faq2q" value="${escapeAttr(v(s, "faq.faq2q"))}"></div>
+            <div><label class="form-label">Réponse 2</label><textarea class="form-input" name="faq.faq2a" rows="2">${escapeHtml(v(s, "faq.faq2a"))}</textarea></div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="form-label">Question 3</label><input class="form-input" name="faq.faq3q" value="${escapeAttr(v(s, "faq.faq3q"))}"></div>
+            <div><label class="form-label">Réponse 3</label><textarea class="form-input" name="faq.faq3a" rows="2">${escapeHtml(v(s, "faq.faq3a"))}</textarea></div>
+          </div>
+        </div>
+      </div>
+
       <!-- FOOTER -->
       <div class="card p-6">
         <h2 class="font-bold text-lg mb-4 text-[#800020]">Pied de page</h2>
@@ -97,6 +155,19 @@ export async function initSettingsAdmin() {
       hero: { authLabel: get("hero.authLabel"), badge: get("hero.badge"), title: get("hero.title"), subtitle: get("hero.subtitle"), ctaPrimary: get("hero.ctaPrimary"), ctaSecondary: get("hero.ctaSecondary") },
       stats: { isee: get("stats.isee"), iseeLabel: get("stats.iseeLabel"), m730: get("stats.m730"), m730Label: get("stats.m730Label"), languages: get("stats.languages"), languagesLabel: get("stats.languagesLabel"), since: get("stats.since"), sinceLabel: get("stats.sinceLabel") },
       intro: { title: get("intro.title"), text: get("intro.text") },
+      events: {
+        agendaTitle: get("events.agendaTitle"),
+        agendaText: get("events.agendaText"),
+        faqTitle: get("events.faqTitle"),
+        faq1q: get("events.faq1q"), faq1a: get("events.faq1a"),
+        faq2q: get("events.faq2q"), faq2a: get("events.faq2a"),
+        faq3q: get("events.faq3q"), faq3a: get("events.faq3a")
+      },
+      faq: {
+        faq1q: get("faq.faq1q"), faq1a: get("faq.faq1a"),
+        faq2q: get("faq.faq2q"), faq2a: get("faq.faq2a"),
+        faq3q: get("faq.faq3q"), faq3a: get("faq.faq3a")
+      },
       footer: { tagline: get("footer.tagline"), address: get("footer.address"), phone: get("footer.phone"), email: get("footer.email") },
       updatedAt: serverTimestamp()
     };

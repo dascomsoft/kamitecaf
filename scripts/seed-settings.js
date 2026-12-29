@@ -33,17 +33,36 @@ const now = admin.firestore.FieldValue.serverTimestamp();
       title: "KAMITE CAF, à vos côtés",
       text: "KAMITE CAF est une structure d'accompagnement dédiée aux particuliers, aux familles, aux travailleurs et aux ressortissants étrangers vivant en Italie."
     },
+    events: {
+      agendaTitle: "Prochains rendez-vous",
+      agendaText: "Les événements sont annoncés périodiquement. Suivez-nous ou contactez-nous pour connaître les prochaines dates.",
+      faqTitle: "Questions fréquentes sur les événements",
+      faq1q: "Les événements sont-ils gratuits ?",
+      faq1a: "Les modalités de participation varient selon l'événement. Contactez-nous pour informations.",
+      faq2q: "Faut-il s'inscrire ?",
+      faq2a: "Oui, nous vous conseillons de nous contacter pour confirmer votre présence.",
+      faq3q: "Où se déroulent-ils ?",
+      faq3a: "Les lieux varient : Alessandria, Vallée d'Aoste, Torino et autres locations."
+    },
+    faq: {
+      faq1q: "Dans quelles langues offrez-vous l'assistance ?",
+      faq1a: "Nous offrons une assistance en italien et en français, avec une approche multiculturelle.",
+      faq2q: "Dois-je prendre rendez-vous ?",
+      faq2a: "Nous vous conseillons de nous contacter via WhatsApp ou via le formulaire pour fixer un rendez-vous.",
+      faq3q: "Quels documents dois-je apporter ?",
+      faq3a: "Cela dépend du service demandé. Nous vous indiquerons exactement quoi préparer après le premier contact."
+    },
     footer: {
       tagline: "Accompagnement fiscal, administratif et social en Italie.",
-      address: "Corso Siracusa 168f, 10137 Torino",
+      address: "Via Giovanni Roveda 24, 10135 Torino",
       phone: "011 1864 5222",
       email: "info@kamitecaf.com"
     },
     updatedAt: now
   }, { merge: true });
-  console.log("✅ settings/main créé");
+  console.log("✅ settings/main créé (avec events + faq + nouvelle adresse)");
 
-  // ========== FAQ ==========
+  // ========== FAQ (collection) ==========
   const faqs = [
     { htmlId: "faq1", question: { fr: "Dans quelles langues offrez-vous l'assistance ?", it: "In quali lingue offrite assistenza?" }, answer: { fr: "Nous offrons une assistance en italien et en français.", it: "Offriamo assistenza in italiano e francese." }, order: 1, status: "published" },
     { htmlId: "faq2", question: { fr: "Dois-je prendre rendez-vous ?", it: "Devo prendere appuntamento?" }, answer: { fr: "Nous vous conseillons de nous contacter via WhatsApp ou le formulaire.", it: "Consigliamo di contattarci via WhatsApp o tramite il modulo." }, order: 2, status: "published" },

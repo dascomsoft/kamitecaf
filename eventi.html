@@ -56,22 +56,20 @@
       </div>
     </section>
 
+    <!-- PROCHAINS RENDEZ-VOUS — Modifiable depuis settings/main.events -->
     <section class="py-16 lg:py-20 bg-[#F8F6F3]">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase mb-4" data-i18n="events.agendaTitle"></h2>
-        <p class="text-[#78716C] mb-6" data-i18n="events.agendaText"></p>
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-[#800020] uppercase mb-4" id="events-agenda-title"></h2>
+        <p class="text-[#78716C] mb-6" id="events-agenda-text"></p>
         <a href="/contact.html" class="btn-primary" data-i18n="nav.contact"></a>
       </div>
     </section>
 
+    <!-- FAQ ÉVÉNEMENTS — Modifiable depuis settings/main.events -->
     <section class="py-16 lg:py-20">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-center text-[#800020] uppercase mb-10" data-i18n="events.faqTitle"></h2>
-        <div class="space-y-3">
-          <details class="card p-4" data-aos="fade-up"><summary class="font-bold cursor-pointer" data-i18n="events.faq1q"></summary><p class="mt-3 text-sm text-[#78716C]" data-i18n="events.faq1a"></p></details>
-          <details class="card p-4" data-aos="fade-up" data-aos-delay="60"><summary class="font-bold cursor-pointer" data-i18n="events.faq2q"></summary><p class="mt-3 text-sm text-[#78716C]" data-i18n="events.faq2a"></p></details>
-          <details class="card p-4" data-aos="fade-up" data-aos-delay="120"><summary class="font-bold cursor-pointer" data-i18n="events.faq3q"></summary><p class="mt-3 text-sm text-[#78716C]" data-i18n="events.faq3a"></p></details>
-        </div>
+        <h2 class="font-editorial text-2xl lg:text-3xl font-bold text-center text-[#800020] uppercase mb-10" id="events-faq-title"></h2>
+        <div class="space-y-3" id="events-faq-list"></div>
       </div>
     </section>
   </main>
@@ -82,9 +80,41 @@
   <script type="module">
     import { initSite } from "/assets/js/main.js";
     import { loadEventsOverrides } from "/assets/js/events.js";
+    import { loadSettings, getSetting } from "/assets/js/site-settings.js";
+
     await initSite();
+    await loadSettings();
+
+    // Appliquer l'agenda depuis settings/main.events
+    const agendaTitle = document.getElementById("events-agenda-title");
+    const agendaText = document.getElementById("events-agenda-text");
+    if (agendaTitle) agendaTitle.textContent = getSetting("events.agendaTitle", "Prochains rendez-vous");
+    if (agendaText) agendaText.textContent = getSetting("events.agendaText", "Les événements sont annoncés périodiquement.");
+
+    // Appliquer la FAQ depuis settings/main.events
+    const faqTitle = document.getElementById("events-faq-title");
+    if (faqTitle) faqTitle.textContent = getSetting("events.faqTitle", "Questions fréquentes sur les événements");
+
+    const faqList = document.getElementById("events-faq-list");
+    if (faqList) {
+      const faqs = [
+        { q: getSetting("events.faq1q", ""), a: getSetting("events.faq1a", "") },
+        { q: getSetting("events.faq2q", ""), a: getSetting("events.faq2a", "") },
+        { q: getSetting("events.faq3q", ""), a: getSetting("events.faq3a", "") }
+      ].filter(f => f.q || f.a);
+
+      faqList.innerHTML = faqs.map((f, i) => `
+        <details class="card p-4" data-aos="fade-up" data-aos-delay="${i * 60}">
+          <summary class="font-bold cursor-pointer">${escapeHtml(f.q)}</summary>
+          <p class="mt-3 text-sm text-[#78716C]">${escapeHtml(f.a)}</p>
+        </details>
+      `).join("");
+    }
+
     await loadEventsOverrides();
     window.lucide?.createIcons();
+
+    function escapeHtml(s = "") { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
   </script>
 </body>
 </html>
